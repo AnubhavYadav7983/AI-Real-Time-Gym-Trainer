@@ -94,12 +94,12 @@ def add_exercise(usere_id, exercise_name, reps,sets,time):
             """(usere_id,exercise_name,sets,reps,time))
 
 
-def get_user_exercises(user_id):
+def get_users_exercises(user_id):
     conn = _get_connection()
 
     return conn.execute("""
             SELECT * FROM  exercises
             WHERE user_id = ?
-            """(user_id)).fetchall()
+            """,(user_id,)).fetchall()
         
     
